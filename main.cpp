@@ -1,22 +1,15 @@
-#include "BoardGame_Framework.h"
-#include "DiamondBoard.h"
-#include "DiamondUI.h"
-
+#include "PyramidBoard.h"
+#include "PyramidUI.h"
 #include <memory>
 
-int main()
-{
-    auto board = std::make_shared<DiamondBoard>();
+int main() {
 
-    auto ui = std::make_shared<DiamondUI>();
+    auto board = std::make_shared<PyramidBoard>();
+    auto ui = std::make_shared<PyramidUI>();
 
     auto players = ui->setup_players();
 
-    bgf::GameEngine<char> game(
-        board,
-        players,
-        ui
-    );
+    bgf::GameEngine<char> game(board, players, ui);
 
     game.run();
 

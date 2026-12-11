@@ -1,11 +1,12 @@
 cmake_minimum_required(VERSION 4.3)
-project(FourByFourGame_)
+project(PyramidBoard)
 
-set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD 23)
 
-add_executable(FourByFourGame_
-        main.cpp
-        FourByFourBoard.cpp
-        FourByFourUI.cpp
-        FourByFourSmartPlayer.cpp
-)
+add_executable(PyramidBoard main.cpp
+        PyramidBoard.cpp
+        PyramidBoard.h
+        PyramidUI.cpp
+        PyramidUI.h
+        PyramidAIPlayer.cpp
+        PyramidAIPlayer.h)
