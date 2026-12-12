@@ -120,19 +120,3 @@ std::optional<bgf::Move<char>> FourInARowConsoleUI::get_human_move(const bgf::Pl
     return bgf::Move<char>(0, col, player.get_symbol());
 }
 
-
-
-
-int main() {
-    std::srand(static_cast<unsigned int>(std::time(nullptr)));
-
-    auto ui = std::make_shared<FourInARowConsoleUI>();
-    auto players = ui->setup_players();
-    auto board = std::make_shared<FourInARowBoard>();
-
-    bgf::GameEngine<char> game(board, players, ui);
-    game.run();
-
-    return 0;
-}
-
