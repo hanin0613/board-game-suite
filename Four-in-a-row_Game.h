@@ -4,8 +4,6 @@
 #include <vector>
 #include <memory>
 #include <optional>
-#include <iostream>
-#include <limits>
 
 class FourInARowBoard : public bgf::Board<char> {
     private :
