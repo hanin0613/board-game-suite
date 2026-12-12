@@ -1,4 +1,3 @@
-
 #include "FourByFourUI.h"
 #include "FourByFourSmartPlayer.h"
 
@@ -13,7 +12,8 @@ FourByFourUI::setup_players() {
 
     std::cout << "\nChoose opponent:\n";
     std::cout << "1. Human\n";
-    std::cout << "2. Smart AI\n";
+    std::cout << "2. Random Computer\n";
+    std::cout << "3. Smart AI\n";
     std::cout << "Your choice: ";
 
     int choice;
@@ -23,11 +23,17 @@ FourByFourUI::setup_players() {
         name1, 'O', bgf::PlayerType::HUMAN
     );
 
-    if (choice == 2) {
+    if (choice == 3) {
         players[1] = std::make_shared<FourByFourSmartPlayer>(
             "Smart AI", 'X'
         );
-    } else {
+    }
+    else if (choice == 2) {
+        players[1] = std::make_shared<bgf::RandomPlayer<char>>(
+            "Random Computer", 'X'
+        );
+    }
+    else {
         std::string name2 = prompt_player_name("Player 2");
 
         players[1] = std::make_shared<bgf::Player<char>>(
