@@ -174,23 +174,3 @@ std::optional<bgf::Move<char>> SUSConsoleUI::get_human_move(
         std::cout << "Invalid input, please enter two numbers.\n";
     }
 }
-
-
-
-
-int main() {
-    auto board = std::make_shared<SUSBoard>();
-    auto ui = std::make_shared<SUSConsoleUI>();
-    auto players = ui->setup_players();
-    bgf::GameEngine<char> engine(board, players, ui);
-    engine.run();
-
-    if (const auto* sus_board = dynamic_cast<const SUSBoard*>(&engine.get_board())) {
-    std::cout << "Final Score -> "
-              << players[0]->get_name() << " (S): " << sus_board->get_score(0)
-              << " | "
-              << players[1]->get_name() << " (U): " << sus_board->get_score(1)
-              << "\n";
-    }
-    return 0;
-}
